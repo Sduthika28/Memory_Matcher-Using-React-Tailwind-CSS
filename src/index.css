@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Memory Card Game Design System
+Beautiful gradients, card animations, and game styling
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Game Background & Foundation */
+    --background: 240 20% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Game Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --card-shadow: 240 10% 20%;
+
+    /* Game UI Elements */
+    --popover: 240 10% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Game Primary Colors */
+    --primary: 250 75% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 250 85% 70%;
+
+    /* Game Secondary Colors */
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Game Accent Colors */
+    --muted: 240 10% 12%;
+    --muted-foreground: 215.4 16.3% 65%;
+
+    --accent: 280 70% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Game Status Colors */
+    --success: 120 70% 50%;
+    --success-foreground: 210 40% 98%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Game Borders & Inputs */
+    --border: 240 15% 20%;
+    --input: 240 15% 15%;
+    --ring: 250 75% 60%;
+
+    /* Game Gradients */
+    --gradient-game: linear-gradient(135deg, hsl(250 75% 30%), hsl(280 70% 40%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(240 10% 96%));
+    --gradient-button: linear-gradient(135deg, hsl(250 75% 60%), hsl(280 70% 55%));
+    --gradient-success: linear-gradient(135deg, hsl(120 70% 50%), hsl(140 65% 45%));
+
+    /* Game Shadows */
+    --shadow-card: 0 4px 20px hsl(var(--card-shadow) / 0.15);
+    --shadow-card-hover: 0 8px 30px hsl(var(--card-shadow) / 0.25);
+    --shadow-button: 0 4px 15px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.4);
+
+    /* Game Animations */
+    --transition-card: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Same colors for consistent game theme */
+    --background: 240 20% 6%;
+    --foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --card-shadow: 240 10% 20%;
+    --popover: 240 10% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 250 75% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 250 85% 70%;
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 215.4 16.3% 65%;
+    --accent: 280 70% 55%;
+    --accent-foreground: 210 40% 98%;
+    --success: 120 70% 50%;
+    --success-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 15% 20%;
+    --input: 240 15% 15%;
+    --ring: 250 75% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-game);
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Game Card Flip Animation */
+  .memory-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: var(--transition-card);
+  }
+
+  .memory-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: var(--transition-card);
+  }
+
+  .memory-card.flipped .memory-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .memory-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .memory-card-back {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 2px solid hsl(var(--border));
+  }
+
+  .memory-card-front {
+    background: hsl(var(--card));
+    transform: rotateY(180deg);
+    box-shadow: var(--shadow-card);
+    border: 2px solid hsl(var(--success));
+  }
+
+  .memory-card:hover .memory-card-back {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Game Button Styles */
+  .game-button {
+    background: var(--gradient-button);
+    box-shadow: var(--shadow-button);
+    transition: var(--transition-smooth);
+  }
+
+  .game-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Success Animation */
+  .matched-card {
+    animation: matchSuccess 0.6s ease-out;
+  }
+
+  @keyframes matchSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: var(--shadow-glow); }
+    100% { transform: scale(1); }
+  }
+
+  /* Score Animation */
+  .score-pop {
+    animation: scorePop 0.4s ease-out;
+  }
+
+  @keyframes scorePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+}
